@@ -494,9 +494,9 @@ geocoder. If that matters for your deployment, host geocoding internally.</p>
             <td>United States only</td>
             <td>US satellite imagery, no labels.</td>
             <td>US Geological Survey</td></tr>
-        <tr><td><strong>USGS &mdash; Imagery + Topo</strong></td>
+        <tr><td><strong>USGS &mdash; Imagery + Topo (retired)</strong></td>
             <td>United States only</td>
-            <td>Satellite imagery with topographic overlay.</td>
+            <td>USGS retired the Imagery + Topo map in November 2026. This choice now shows the same US satellite imagery as USGS &mdash; Imagery.</td>
             <td>US Geological Survey</td></tr>
         <tr><td><strong>Esri &mdash; Street</strong></td>
             <td>Worldwide</td>

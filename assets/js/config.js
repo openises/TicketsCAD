@@ -28,7 +28,7 @@
         osm_hot:           'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
         usgs_topo:         'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',
         usgs_imagery:      'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
-        usgs_imagery_topo: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}',
+        usgs_imagery_topo: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
         cartodb_positron:  'https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key={key}',
         cartodb_dark:      'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key={key}',
         esri_street:       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
@@ -2120,7 +2120,7 @@
         );
         var satWithLabels = L.layerGroup([esriSat, esriSatLabels]);
         var usgsTopo = L.tileLayer(
-            'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}',
+            'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
             { attribution: 'USGS', maxZoom: 20 }
         );
         // CARTO with the configured CARTO key, else OpenStreetMap recoloured
@@ -2136,7 +2136,7 @@
             'Streets (OpenStreetMap)': osm,
             'Satellite (Esri)':        esriSat,
             'Satellite + Labels':      satWithLabels,
-            'USGS Imagery Topo':       usgsTopo,
+            'USGS Imagery':            usgsTopo,
             'Dark':                    dark,
         };
         // The configured tile provider (an offline install's own tile server,
@@ -6687,7 +6687,7 @@
 
             // No Dark here: CARTO needs a key now (map-prefs.js handles it), and
             // this branch only runs when map-prefs.js failed to load.
-            var topoLayer = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {
+            var topoLayer = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
                 attribution: 'USGS',
                 maxZoom: 20
             });
