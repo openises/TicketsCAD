@@ -242,7 +242,7 @@ function tile_proxy_policy(): array
             'reason' => 'US federal government work, public domain — see usgs_topo.',
             'source' => 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
             'caveat' => '',
-            'url' => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}',
+            'url' => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
             'subdomains' => '', 'max_zoom' => 20,
             'attribution' => 'USGS The National Map',
         ],
