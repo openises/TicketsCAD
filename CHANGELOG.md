@@ -51,6 +51,10 @@ Task Scheduler entry for `tools\run-scheduled-jobs.bat` keeps working and now ru
 
 ### Fixed
 
+- Agency navbar logos no longer flash at full native size for a frame on every
+  page load. `branding.css` is now linked in `inc/navbar.php` before the brand
+  `<img>`, so `.branding-size-navbar` (max-height: 36px) applies on first paint.
+  (GH#164)
 - Add the browser phone's emergency-call policy (GH#108, panel-review C2).
 - GH#148: licence-plate / vehicle-field retention + purge for vendor dispatch.
 - Add ephemeral SIP credentials for the browser phone (GH#108).
