@@ -3344,7 +3344,7 @@ foreach ($personnelSections as $sec) {
                                     <option value="osm_hot">OpenStreetMap — Humanitarian (HOT)</option>
                                     <option value="usgs_topo">USGS — Topographic (US only)</option>
                                     <option value="usgs_imagery">USGS — Imagery (satellite, US only)</option>
-                                    <option value="usgs_imagery_topo">USGS — Imagery + Topo (US only)</option>
+                                    <option value="usgs_imagery_topo">USGS — Imagery + Topo (retired — now shows Imagery)</option>
                                     <option value="esri_street">Esri — Street</option>
                                     <option value="esri_sat">Esri — World Imagery (satellite)</option>
                                     <option value="esri_topo">Esri — Topographic</option>

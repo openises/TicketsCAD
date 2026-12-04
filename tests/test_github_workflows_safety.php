@@ -248,7 +248,7 @@ $rn = (string) @file_get_contents($dir . '/release-notify.yml');
 ct('release-notify triggers only on a PUBLISHED release', preg_match('/^\s{2}release:\s*\n\s{4}types:\s*\[published\]/m', $rn) === 1);
 $cw = (string) @file_get_contents($dir . '/community-watch.yml');
 if ($devTree) {
-    ct('community-watch runs on a schedule and by hand', strpos($cw, "cron: '23 */3 * * *'") !== false && strpos($cw, 'workflow_dispatch:') !== false);
+    ct('community-watch runs on a schedule and by hand', strpos($cw, "cron: '23 13 * * *'") !== false && strpos($cw, 'workflow_dispatch:') !== false);
     ct('community-watch has actions: read (CI by SHA) and fetches full history (the sync check walks it)', strpos($cw, 'actions: read') !== false && strpos($cw, 'fetch-depth: 0') !== false);
 }
 

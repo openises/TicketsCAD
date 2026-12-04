@@ -114,7 +114,11 @@ $helpPhp = (string) @file_get_contents(__DIR__ . '/../help.php');
 t('help.php\'s "Requires an API key" table now includes CartoDB',
     (bool) preg_match('/Requires an API key[\s\S]{0,600}CartoDB/', $helpPhp));
 t('help.php\'s "Free — no key required" table no longer lists CartoDB',
-    (bool) preg_match('/Free.{0,30}no key required[\s\S]{0,2200}?<\/table>/', $helpPhp, $freeTable)
+    // Non-greedy to the free table's OWN </table> — no fixed char cap, which a
+    // legitimate row/description addition (e.g. GH#163's "retired" note) can
+    // silently exceed, making the capture fail and this assertion mis-fire.
+    // The CartoDB-absence check itself is unchanged.
+    (bool) preg_match('/Free.{0,30}no key required[\s\S]*?<\/table>/', $helpPhp, $freeTable)
     && strpos($freeTable[0], 'CartoDB') === false);
 
 echo "\n=== $pass passed, $fail failed ===\n";

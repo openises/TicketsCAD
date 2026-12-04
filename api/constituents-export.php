@@ -8,8 +8,20 @@
  */
 
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/../inc/rbac.php';
 
 ini_set('display_errors', '0');
+
+// GHSA-hh3c-4743-84g3 (2026-12-04): this bulk CSV export streams the full
+// constituents PII set (names, phones, email, address, GPS), so it MUST
+// enforce the SAME gate its single-record read sibling applies
+// (api/constituents.php -> constituents_gate_read()). Without it, any
+// authenticated low-privilege role -- including ones denied the single-record
+// read -- could download the entire table. Same permission, same 403, same
+// message as the read path.
+if (!rbac_can('field.caller_history')) {
+    json_error('Insufficient permissions: view caller history', 403);
+}
 
 $prefix = $GLOBALS['db_prefix'] ?? '';
 $search = trim($_GET['search'] ?? '');

@@ -9,7 +9,7 @@ name: qa
 
 on:
   push:
-    branches: ['**']
+    branches: ['main']
   pull_request:
 
 # Least privilege (Phase 155): this job reads the repository and runs tests; it
@@ -19,6 +19,12 @@ on:
 # workflow in this directory.
 permissions:
   contents: read
+
+# Budget (2026-12-04): cancel a superseded run on the same ref, so rapid pushes
+# to main or PR updates don't each run the full 25-minute suite to completion.
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   fresh-install-and-test:

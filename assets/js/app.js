@@ -980,7 +980,7 @@
             var osmLayer = L.tileLayer(osmUrl, osmOpts);
 
             var usgsUrl = tileUrl('usgs_imagery_topo',
-                'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}');
+                'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}');
             var usgsTopoLayer = L.tileLayer(usgsUrl, {
                 attribution: 'USGS The National Map',
                 maxZoom: 20,

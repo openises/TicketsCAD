@@ -36,7 +36,7 @@ function tile_provider_templates(): array
         'osm_hot'           => 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
         'usgs_topo'         => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',
         'usgs_imagery'      => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
-        'usgs_imagery_topo' => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}',
+        'usgs_imagery_topo' => 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
         // GH#150 (rjonesbsink, 2026-09-21): CARTO now requires a free API
         // key on basemaps.cartocdn.com — an unkeyed request to the old
         // {s}.basemaps.cartocdn.com/<style>/... path gets served an

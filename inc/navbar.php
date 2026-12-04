@@ -132,7 +132,16 @@ function nav_btn($href, $icon, $label, $key, $active_page, $attrs = '') {
     echo '</a>';
 }
 }
+
+// GH#164 (applies Beehtrix's PR #165): branding.css MUST load before the brand
+// <img> below. Agency logos carry their stored native width/height (often
+// hundreds of px); without .branding-size-navbar (max-height: 36px) already
+// applied, the mark paints full-size for a frame then snaps down. login.php /
+// public-board.php already link this sheet in <head>; the shared navbar is the
+// only place it used to arrive after the markup.
+$__brandCss = __DIR__ . '/../assets/css/branding.css';
 ?>
+<link rel="stylesheet" href="assets/css/branding.css?v=<?php echo file_exists($__brandCss) ? filemtime($__brandCss) : newui_version(); ?>">
 <!-- Phase 44 (a11y): skip-to-main-content link. Visible only when focused,
      lets keyboard / screen-reader users bypass the entire navbar with one Tab.
      Pages that wrap their primary content in <main id="main-content"> get the
@@ -1172,10 +1181,10 @@ if (!preg_match('/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $__pttC
 // knows which organization owns what it shows (incident-detail.php).
 $__brandPrintOrg = (isset($branding_print_org_id) && (int) $branding_print_org_id > 0) ? (int) $branding_print_org_id : null;
 echo branding_print_config_script($__brandPrintOrg);
-$__brandCss = __DIR__ . '/../assets/css/branding.css';
+// GH#164: branding.css is linked at the TOP of this file (before the brand
+// mark) so the navbar logo is sized before first paint.
 $__brandJs  = __DIR__ . '/../assets/js/print-letterhead.js';
 ?>
-<link rel="stylesheet" href="assets/css/branding.css?v=<?php echo file_exists($__brandCss) ? filemtime($__brandCss) : newui_version(); ?>">
 <script src="assets/js/print-letterhead.js?v=<?php echo file_exists($__brandJs) ? filemtime($__brandJs) : newui_version(); ?>"></script>
 
 <!-- Phase 149 — the persistent ringing-call banner's styling, loaded
