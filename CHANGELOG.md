@@ -53,9 +53,9 @@ Task Scheduler entry for `tools\run-scheduled-jobs.bat` keeps working and now ru
 
 ### Fixed
 
-- An agency logo set in Settings → Branding flashed at full size for a moment on every page load before
-  snapping to its navbar size. The branding stylesheet now loads before the logo, so the logo is drawn
-  at the right size from the first paint. (GH#164)
+- An agency logo flashed at full size for a moment on every page load before snapping to its navbar
+  size. The branding stylesheet now loads before the logo, so the logo is drawn at the right size from
+  the first paint. (GH#164)
 - The "USGS Imagery + Topo" base map stopped drawing, because the USGS map service behind it was retired.
   That layer is now labelled "USGS Imagery" and points at the USGS service that is still running, so it
   draws again. (GH#163)
