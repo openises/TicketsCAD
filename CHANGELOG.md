@@ -5,6 +5,8 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [4.2.30] — 2026-12-04
+
 **Administrators, after updating:** run `php sql/run_migrations.php` (Docker installs do this when the
 container starts). It converts the State / Province table to UTF-8 so accented names store correctly.
 **Docker installs:** `git pull && docker compose up -d --build` now also starts the new `scheduler`
@@ -51,6 +53,14 @@ Task Scheduler entry for `tools\run-scheduled-jobs.bat` keeps working and now ru
 
 ### Fixed
 
+- An agency logo set in Settings → Branding flashed at full size for a moment on every page load before
+  snapping to its navbar size. The branding stylesheet now loads before the logo, so the logo is drawn
+  at the right size from the first paint. (GH#164)
+- The "USGS Imagery + Topo" base map stopped drawing, because the USGS map service behind it was retired.
+  That layer is now labelled "USGS Imagery" and points at the USGS service that is still running, so it
+  draws again. (GH#163)
+- The agency time zone configured in Settings is now applied on Docker and fresh installs from the start,
+  rather than only after it was saved again. (GH#31)
 - Add the browser phone's emergency-call policy (GH#108, panel-review C2).
 - GH#148: licence-plate / vehicle-field retention + purge for vendor dispatch.
 - Add ephemeral SIP credentials for the browser phone (GH#108).
@@ -73,6 +83,13 @@ Task Scheduler entry for `tools\run-scheduled-jobs.bat` keeps working and now ru
 
 ### Security
 
+- The constituents CSV export did not enforce the permission check that the on-screen constituents list
+  already applies, so a signed-in user who was not allowed to view caller history could still export the
+  full constituents table (names, phone numbers and other contact details). The export now requires the
+  same permission as viewing those records. (reported privately)
+- Dependencies refreshed for routine security hygiene: `symfony/http-foundation` 6.4.50 and
+  `firebase/php-jwt` 7.2.2 (keeping `composer audit` clean), and the Meshtastic bridge's `paho-mqtt`
+  floor raised to 2.2.0. (GH#160)
 - The EOC display's markup panel put markup names into HTML attributes without escaping quotes, so a
   user allowed to edit markups could name one to run script in the browser of anyone who opened the
   panel. Names are now escaped, colours must be hex values and ids integers.
