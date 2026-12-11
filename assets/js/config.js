@@ -6246,7 +6246,7 @@
             var curlPre = document.getElementById('extApiTokenCurlExample');
             if (curlPre) {
                 curlPre.textContent = 'curl -H "Authorization: Bearer ' + data.raw_token + '" \\\n' +
-                                      '     ' + window.location.origin + '/api/external/v1/incidents';
+                                      '     ' + new URL('api/external/v1/incidents', window.location.href).href;
             }
             var modalEl = document.getElementById('extApiTokenRevealModal');
             if (modalEl) {

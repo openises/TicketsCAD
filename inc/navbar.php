@@ -1717,7 +1717,7 @@ window.formatDistanceKm = function (km) {
 (function () {
     if (!window.TCADPush || !TCADPush.isSupported()) return;
     if (TCADPush.getPermission() !== 'default') return;
-    fetch('/api/push-vapid-public-key.php')
+    fetch('api/push-vapid-public-key.php')
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (d) {
             if (!d.ok) return;

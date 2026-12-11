@@ -322,7 +322,7 @@ function file_attach_to_internal(string $parentType, int $parentId, array $uploa
 
     return [
         'id'       => $newId,
-        'url'      => '/api/file-upload.php?id=' . $newId . '&download=1',
+        'url'      => 'api/file-upload.php?id=' . $newId . '&download=1',
         'filename' => $storedName,
         'mime'     => $detectedMime,
         'errors'   => [],

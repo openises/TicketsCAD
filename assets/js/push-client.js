@@ -54,7 +54,7 @@
     }
 
     function fetchVapidPublicKey() {
-        return fetch('/api/push-vapid-public-key.php')
+        return fetch('api/push-vapid-public-key.php')
             .then(function (r) {
                 if (!r.ok) throw new Error('push_disabled_or_unconfigured');
                 return r.json();
@@ -122,7 +122,7 @@
             })
             .then(function (subscription) {
                 // Step 5: POST the subscription to the server
-                return fetch('/api/push-subscribe.php', {
+                return fetch('api/push-subscribe.php', {
                     method: 'POST',
                     credentials: 'include',
                     headers: { 'Content-Type': 'application/json' },
@@ -161,7 +161,7 @@
                 if (!subscription) return { ok: true };
                 var endpoint = subscription.endpoint;
                 return subscription.unsubscribe().then(function () {
-                    return fetch('/api/push-subscribe.php', {
+                    return fetch('api/push-subscribe.php', {
                         method: 'DELETE',
                         credentials: 'include',
                         headers: { 'Content-Type': 'application/json' },

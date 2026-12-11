@@ -130,7 +130,7 @@ self.addEventListener('pushsubscriptionchange', function (event) {
             // Best-effort re-POST to the server. May fail if user
             // session expired; that's fine, they'll re-subscribe next
             // time they visit.
-            return fetch('/api/push-subscribe.php', {
+            return fetch('api/push-subscribe.php', {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
